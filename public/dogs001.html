@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Find Dogs</title>
+  <link href="bootstrap-5.3.8-dist/bootstrap-5.3.8-dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style001.css">
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand" href="index001.html">Street Dog Care</a>
+    <button class="navbar-toggler">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="navbar-collapse show">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index001.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="about001.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="report001.html">Report</a></li>
+        <li class="nav-item"><a class="nav-link" href="volunteer001.html">Volunteer</a></li>
+        <li class="nav-item"><a class="nav-link active" href="dogs001.html">Find Dogs</a></li>
+        <li class="nav-item"><a class="nav-link" href="schedule001.html">Schedule</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact001.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Page Title -->
+<div class="container text-center my-5">
+  <h2>Dogs Needing Help 🐾</h2>
+  <p>Find and help dogs in your area</p>
+</div>
+
+<!-- Loading spinner -->
+<div class="container text-center mb-4" id="loading">
+  <div class="spinner-border text-success" role="status"></div>
+  <p class="mt-2 text-muted">Loading reports from database...</p>
+</div>
+
+<!-- No reports message -->
+<div class="container text-center mb-4 d-none" id="no-reports">
+  <p class="text-muted">No dog reports yet. Be the first to <a href="report001.html">report a dog</a>!</p>
+</div>
+
+<!-- Dogs Grid — filled dynamically by JavaScript -->
+<div class="container mb-5">
+  <div class="row g-4" id="dogs-grid"></div>
+</div>
+
+<!-- Footer -->
+<footer class="bg-dark text-white text-center p-3">
+  <p>© 2026 Street Dog Care</p>
+</footer>
+
+<script>
+  // Pick the right image based on condition
+  function getImage(condition) {
+    if (condition === 'Injured') return 'injuredDog.jpg';
+    if (condition === 'Healthy') return 'supportedDog.jpeg';
+    return 'hungryDog.jpg'; // default for Hungry
+  }
+
+  // Pick button color and label based on condition
+  function getButton(condition) {
+    if (condition === 'Injured') {
+      return `<a href="volunteer001.html" class="btn btn-danger w-100">Urgent Help</a>`;
+    } else if (condition === 'Healthy') {
+      return `<a href="volunteer001.html" class="btn btn-info text-white w-100">Join Help</a>`;
+    } else {
+      return `<a href="volunteer001.html" class="btn btn-primary w-100">Help Now</a>`;
+    }
+  }
+
+  // Pick badge color based on condition
+  function getBadge(condition) {
+    if (condition === 'Injured') return `<span class="badge bg-danger">${condition}</span>`;
+    if (condition === 'Healthy') return `<span class="badge bg-success">${condition}</span>`;
+    return `<span class="badge bg-warning text-dark">${condition}</span>`;
+  }
+
+  // Format date nicely
+  function formatDate(dateStr) {
+    const d = new Date(dateStr);
+    return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+  }
+
+  // Fetch real reports from MongoDB via backend API
+  async function loadDogs() {
+    try {
+      const res = await fetch('/api/report');
+      const data = await res.json();
+
+      document.getElementById('loading').classList.add('d-none');
+
+      if (!data.success || data.data.length === 0) {
+        document.getElementById('no-reports').classList.remove('d-none');
+        return;
+      }
+
+      const grid = document.getElementById('dogs-grid');
+
+      data.data.forEach(report => {
+        const card = document.createElement('div');
+        card.className = 'col-md-4';
+        card.innerHTML = `
+          <div class="card h-100">
+            <img src="${getImage(report.condition)}" class="card-img-top" alt="Dog in ${report.location}">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <h5 class="card-title mb-0">📍 ${report.location}</h5>
+                ${getBadge(report.condition)}
+              </div>
+              <p class="card-text text-muted mb-1">
+                <strong>${report.numberOfDogs}</strong> dog${report.numberOfDogs > 1 ? 's' : ''} spotted
+              </p>
+              ${report.description ? `<p class="card-text small text-muted">${report.description}</p>` : ''}
+              <p class="card-text small text-muted">Reported on ${formatDate(report.createdAt)}</p>
+              ${getButton(report.condition)}
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+    } catch (err) {
+      document.getElementById('loading').innerHTML =
+        '<p class="text-danger">Could not load reports. Make sure the server is running.</p>';
+    }
+  }
+
+  loadDogs();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Report a Dog</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="bootstrap-5.3.8-dist/bootstrap-5.3.8-dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Your CSS -->
+  <link rel="stylesheet" href="style001.css">
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand" href="index001.html">Street Dog Care</a>
+
+    <!-- Toggle button will not work without JS, but it's fine for your project -->
+    <button class="navbar-toggler">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse show">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index001.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="about001.html">About</a></li>
+        <li class="nav-item"><a class="nav-link active" href="report001.html">Report</a></li>
+        <li class="nav-item"><a class="nav-link" href="volunteer001.html">Volunteer</a></li>
+        <li class="nav-item"><a class="nav-link" href="dogs001.html">Find Dogs</a></li>
+        <li class="nav-item"><a class="nav-link" href="schedule001.html">Schedule</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact001.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Page Title -->
+<div class="container text-center my-5">
+  <h2>Report a Street Dog</h2>
+  <p>Help us identify dogs in need</p>
+</div>
+
+<div class="container">
+  <div class="alert alert-success text-center d-none">
+    Report submitted successfully!
+  </div>
+</div>
+
+<!-- Form -->
+<div class="container mb-5">
+  <form id="reportForm" class="p-4 shadow rounded bg-light">
+
+    <div id="formMsg" class="alert d-none mb-3"></div>
+
+    <div class="mb-3">
+      <label class="form-label">Location</label>
+      <input type="text" id="location" class="form-control" placeholder="Enter location" required>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Number of Dogs</label>
+      <input type="number" id="numberOfDogs" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Condition</label>
+      <select id="condition" class="form-select">
+        <option>Hungry</option>
+        <option>Injured</option>
+        <option>Healthy</option>
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Upload Image</label>
+      <input type="file" class="form-control">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Description</label>
+      <textarea id="description" class="form-control" rows="3" placeholder="Describe the dog's condition"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-success w-100">Submit Report</button>
+
+  </form>
+
+  <script>
+    document.getElementById('reportForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const msg = document.getElementById('formMsg');
+      const btn = this.querySelector('button[type=submit]');
+      btn.disabled = true;
+      btn.textContent = 'Submitting...';
+
+      const data = {
+        location: document.getElementById('location').value,
+        numberOfDogs: document.getElementById('numberOfDogs').value,
+        condition: document.getElementById('condition').value,
+        description: document.getElementById('description').value
+      };
+
+      try {
+        const res = await fetch('/api/report', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        const result = await res.json();
+        if (result.success) {
+          window.location.href = 'Rsuccess001.html';
+        } else {
+          msg.className = 'alert alert-danger';
+          msg.textContent = result.message;
+          msg.classList.remove('d-none');
+          btn.disabled = false;
+          btn.textContent = 'Submit Report';
+        }
+      } catch (err) {
+        msg.className = 'alert alert-danger';
+        msg.textContent = 'Something went wrong. Please try again.';
+        msg.classList.remove('d-none');
+        btn.disabled = false;
+        btn.textContent = 'Submit Report';
+      }
+    });
+  </script>
+</div>
+
+<!-- Footer -->
+<footer class="bg-dark text-white text-center p-3">
+  <p>© 2026 Street Dog Care</p>
+</footer>
+
+</body>
+</html>

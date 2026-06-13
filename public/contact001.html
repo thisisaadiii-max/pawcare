@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Contact Us</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="bootstrap-5.3.8-dist/bootstrap-5.3.8-dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="style001.css">
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand" href="index001.html">Street Dog Care</a>
+
+    <button class="navbar-toggler">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="navbar-collapse show">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index001.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="about001.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="report001.html">Report</a></li>
+        <li class="nav-item"><a class="nav-link" href="volunteer001.html">Volunteer</a></li>
+        <li class="nav-item"><a class="nav-link" href="dogs001.html">Find Dogs</a></li>
+        <li class="nav-item"><a class="nav-link" href="schedule001.html">Schedule</a></li>
+        <li class="nav-item"><a class="nav-link active" href="contact001.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="contact-hero text-white text-center d-flex align-items-center">
+  <div class="container">
+    <h1>Contact Us 📞</h1>
+    <p>We're here to help street dogs together</p>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<div class="container mb-5">
+  <div class="row">
+
+    <!-- Contact Form -->
+    <div class="col-md-6">
+      <form id="contactForm" class="p-4 shadow rounded bg-light">
+
+        <div id="formMsg" class="alert d-none mb-3"></div>
+
+        <div class="mb-3">
+          <label class="form-label">Full Name</label>
+          <input type="text" id="name" class="form-control" placeholder="Enter your name" required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Email</label>
+          <input type="email" id="email" class="form-control" placeholder="Enter your email" required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Message</label>
+          <textarea id="message" class="form-control" rows="4" placeholder="Write your message"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Send Message</button>
+
+      </form>
+
+      <script>
+        document.getElementById('contactForm').addEventListener('submit', async function(e) {
+          e.preventDefault();
+          const msg = document.getElementById('formMsg');
+          const btn = this.querySelector('button[type=submit]');
+          btn.disabled = true;
+          btn.textContent = 'Sending...';
+
+          const data = {
+            name: document.getElementById('name').value,
+            email: document.getElementById('email').value,
+            message: document.getElementById('message').value
+          };
+
+          try {
+            const res = await fetch('/api/contact', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(data)
+            });
+            const result = await res.json();
+            if (result.success) {
+              window.location.href = 'Csuccess001.html';
+            } else {
+              msg.className = 'alert alert-danger';
+              msg.textContent = result.message;
+              msg.classList.remove('d-none');
+              btn.disabled = false;
+              btn.textContent = 'Send Message';
+            }
+          } catch (err) {
+            msg.className = 'alert alert-danger';
+            msg.textContent = 'Something went wrong. Please try again.';
+            msg.classList.remove('d-none');
+            btn.disabled = false;
+            btn.textContent = 'Send Message';
+          }
+        });
+      </script>
+    </div>
+
+    <!-- Contact Info -->
+    <div class="col-md-6 d-flex align-items-center">
+      <div>
+        <h4>Get in Touch</h4>
+        <p><strong>Email:</strong> supportstreetdogcare@gmail.com</p>
+        <p><strong>Phone:</strong> +91 9539915004</p>
+        <p><strong>Location:</strong> Keralam, Kannur, India</p>
+
+        <p>
+          Reach out to us for any help, suggestions, or to join our mission
+          of helping street dogs.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="bg-dark text-white text-center p-3">
+  <p>© 2026 Street Dog Care</p>
+</footer>
+
+</body>
+</html>

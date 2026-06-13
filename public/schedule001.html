@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feeding Schedule</title>
+  <link href="bootstrap-5.3.8-dist/bootstrap-5.3.8-dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style001.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand" href="index001.html">Street Dog Care</a>
+    <button class="navbar-toggler">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="navbar-collapse show">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index001.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="about001.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="report001.html">Report</a></li>
+        <li class="nav-item"><a class="nav-link" href="volunteer001.html">Volunteer</a></li>
+        <li class="nav-item"><a class="nav-link" href="dogs001.html">Find Dogs</a></li>
+        <li class="nav-item"><a class="nav-link active" href="schedule001.html">Schedule</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact001.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Page Title -->
+<div class="container text-center my-5">
+  <h2>Feeding Schedule 🗓️</h2>
+  <p>Create and track feeding slots for street dogs</p>
+</div>
+
+<!-- Add Feeding Slot Form -->
+<div class="container mb-5">
+  <div class="card shadow p-4">
+    <h5 class="mb-3">➕ Add a Feeding Slot</h5>
+    <div id="formMsg" class="alert d-none mb-3"></div>
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label">Your Name</label>
+        <input type="text" id="volunteerName" class="form-control" placeholder="Enter your name" required>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Location</label>
+        <input type="text" id="location" class="form-control" placeholder="e.g. Kannur Market" required>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Date</label>
+        <input type="date" id="date" class="form-control" required>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Time</label>
+        <input type="time" id="time" class="form-control" required>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Notes (optional)</label>
+        <input type="text" id="notes" class="form-control" placeholder="e.g. Bringing rice and milk">
+      </div>
+    </div>
+    <button class="btn btn-success mt-3" id="submitBtn" onclick="addSlot()">Add Feeding Slot</button>
+  </div>
+</div>
+
+<!-- Schedule Table -->
+<div class="container mb-5">
+  <h5 class="mb-3">📋 All Feeding Slots</h5>
+
+  <!-- Loading -->
+  <div id="loading" class="text-center py-4">
+    <div class="spinner-border text-success" role="status"></div>
+    <p class="mt-2 text-muted">Loading schedule...</p>
+  </div>
+
+  <!-- No slots message -->
+  <div id="no-slots" class="text-center py-4 d-none">
+    <p class="text-muted">No feeding slots yet. Add the first one above!</p>
+  </div>
+
+  <!-- Table -->
+  <div class="table-responsive d-none" id="table-wrapper">
+    <table class="table table-bordered table-striped">
+      <thead class="table-dark">
+        <tr>
+          <th>Volunteer</th>
+          <th>Location</th>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Notes</th>
+          <th>Status</th>
+          <th>Update</th>
+        </tr>
+      </thead>
+      <tbody id="schedule-body"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="bg-dark text-white text-center p-3">
+  <p>© 2026 Street Dog Care</p>
+</footer>
+
+<script>
+  // Load all schedule slots from MongoDB
+  async function loadSchedule() {
+    try {
+      const res = await fetch('/api/schedule');
+      const data = await res.json();
+
+      document.getElementById('loading').classList.add('d-none');
+
+      if (!data.success || data.data.length === 0) {
+        document.getElementById('no-slots').classList.remove('d-none');
+        return;
+      }
+
+      document.getElementById('table-wrapper').classList.remove('d-none');
+      const tbody = document.getElementById('schedule-body');
+      tbody.innerHTML = '';
+
+      data.data.forEach(slot => {
+        const badgeClass = slot.status === 'Completed' ? 'bg-success' :
+                           slot.status === 'Missed'    ? 'bg-danger'  : 'bg-warning text-dark';
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${slot.volunteerName}</td>
+          <td>${slot.location}</td>
+          <td>${slot.date}</td>
+          <td>${slot.time}</td>
+          <td>${slot.notes || '-'}</td>
+          <td><span class="badge ${badgeClass}">${slot.status}</span></td>
+          <td>
+            <select class="form-select form-select-sm" onchange="updateStatus('${slot._id}', this.value)">
+              <option value="Pending"   ${slot.status==='Pending'   ? 'selected':''}>Pending</option>
+              <option value="Completed" ${slot.status==='Completed' ? 'selected':''}>Completed</option>
+              <option value="Missed"    ${slot.status==='Missed'    ? 'selected':''}>Missed</option>
+            </select>
+          </td>
+        `;
+        tbody.appendChild(row);
+      });
+
+    } catch (err) {
+      document.getElementById('loading').innerHTML =
+        '<p class="text-danger">Could not load schedule. Make sure the server is running.</p>';
+    }
+  }
+
+  // Add a new feeding slot
+  async function addSlot() {
+    const msg = document.getElementById('formMsg');
+    const btn = document.getElementById('submitBtn');
+
+    const data = {
+      volunteerName: document.getElementById('volunteerName').value,
+      location:      document.getElementById('location').value,
+      date:          document.getElementById('date').value,
+      time:          document.getElementById('time').value,
+      notes:         document.getElementById('notes').value
+    };
+
+    if (!data.volunteerName || !data.location || !data.date || !data.time) {
+      msg.className = 'alert alert-danger';
+      msg.textContent = 'Please fill in all required fields.';
+      msg.classList.remove('d-none');
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Adding...';
+
+    try {
+      const res = await fetch('/api/schedule', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      const result = await res.json();
+
+      if (result.success) {
+        msg.className = 'alert alert-success';
+        msg.textContent = 'Feeding slot added successfully!';
+        msg.classList.remove('d-none');
+        // Clear the form
+        document.getElementById('volunteerName').value = '';
+        document.getElementById('location').value = '';
+        document.getElementById('date').value = '';
+        document.getElementById('time').value = '';
+        document.getElementById('notes').value = '';
+        // Reload the table
+        loadSchedule();
+      } else {
+        msg.className = 'alert alert-danger';
+        msg.textContent = result.message;
+        msg.classList.remove('d-none');
+      }
+    } catch (err) {
+      msg.className = 'alert alert-danger';
+      msg.textContent = 'Something went wrong. Please try again.';
+      msg.classList.remove('d-none');
+    }
+
+    btn.disabled = false;
+    btn.textContent = 'Add Feeding Slot';
+  }
+
+  // Update status of a slot
+  async function updateStatus(id, status) {
+    try {
+      await fetch(`/api/schedule/${id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status })
+      });
+      loadSchedule(); // refresh table
+    } catch (err) {
+      alert('Could not update status. Please try again.');
+    }
+  }
+
+  loadSchedule();
+</script>
+
+</body>
+</html>

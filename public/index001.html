@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>PawCare</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/images/paw.png">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="bootstrap-5.3.8-dist/bootstrap-5.3.8-dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style001.css">
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="index001.html">
+      <img src="assets/images/doggie.webp" alt="Logo" width="40" height="40" class="me-2">
+      PawCare
+    </a>
+
+    <!-- Toggle removed JS functionality -->
+    <button class="navbar-toggler">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Always visible menu -->
+    <div class="navbar-collapse show">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link active" href="index001.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="about001.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="report001.html">Report</a></li>
+        <li class="nav-item"><a class="nav-link" href="volunteer001.html">Volunteer</a></li>
+        <li class="nav-item"><a class="nav-link" href="dogs001.html">Find Dogs</a></li>
+        <li class="nav-item"><a class="nav-link" href="schedule001.html">Schedule</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact001.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero text-center text-white d-flex align-items-center">
+  <div class="container">
+    <h1>Help Feed Street Dogs!</h1>
+    <p>Join us in making sure no dog sleeps hungry.</p>
+    <a href="report001.html" class="btn btn-warning m-2">Report a Dog</a>
+    <a href="volunteer001.html" class="btn btn-success m-2">Become a Volunteer</a>
+  </div>
+</section>
+
+<!-- Featured Dogs -->
+<section class="container my-5">
+  <h2 class="text-center mb-4">Dogs Needing Help</h2>
+
+  <div class="row">
+
+    <div class="col-md-4">
+      <div class="card">
+        <img src="happydog.png" class="card-img-top">
+        <div class="card-body">
+          <h5 class="card-title">Location: Park Area</h5>
+          <p class="card-text">Status: Happy & Healthy</p>
+          <a href="volunteer001.html" class="btn btn-success">Be Part of This</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card">
+        <img src="supportedDog.jpeg" class="card-img-top">
+        <div class="card-body">
+          <h5 class="card-title">Location: Police Station Area</h5>
+          <p class="card-text">Status: Supported</p>
+          <a href="volunteer001.html" class="btn btn-info text-white">Join Help</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card">
+        <img src="healthy.webp" class="card-img-top">
+        <div class="card-body">
+          <h5 class="card-title">Location: Market</h5>
+          <p class="card-text">Status: Successfully Helped</p>
+          <a href="volunteer001.html" class="btn btn-success">Join Help</a>
+        </div>
+      </div>
+    </div>
+    
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-dark text-white text-center p-3">
+  <p>© 2026 Street Dog Care | Made for PWA Project</p>
+</footer>
+
+</body>
+</html>
