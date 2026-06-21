@@ -3,29 +3,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Report a Dog — PawCare</title>
 
-  <title>Report a Dog</title>
+  <link rel="icon" type="image/jpeg" href="doggesh.jpg">
 
-  <!-- Bootstrap 5 CSS -->
-  <link href="bootstrap-5.3.8-dist/bootstrap-5.3.8-dist/css/bootstrap.min.css" rel="stylesheet">
-
-  <!-- Your CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="style001.css">
 </head>
-
 <body>
-
-<!-- Navbar -->
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
   <div class="container">
-    <a class="navbar-brand" href="index001.html">Street Dog Care</a>
 
-    <!-- Toggle button will not work without JS, but it's fine for your project -->
-    <button class="navbar-toggler">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="index001.html">
+      <img src="doggesh.jpg"
+           alt="PawCare Logo"
+           width="45"
+           height="45"
+           class="rounded-circle">
+      <span class="fw-bold">PawCare</span>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
       <span class="navbar-toggler-icon"></span>
     </button>
 
-    <div class="collapse navbar-collapse show">
+    <div class="collapse navbar-collapse" id="navMenu">
       <ul class="navbar-nav ms-auto">
         <li class="nav-item"><a class="nav-link" href="index001.html">Home</a></li>
         <li class="nav-item"><a class="nav-link" href="about001.html">About</a></li>
@@ -36,106 +38,88 @@
         <li class="nav-item"><a class="nav-link" href="contact001.html">Contact</a></li>
       </ul>
     </div>
+
   </div>
 </nav>
-
-<!-- Page Title -->
-<div class="container text-center my-5">
-  <h2>Report a Street Dog</h2>
-  <p>Help us identify dogs in need</p>
-</div>
-
-<div class="container">
-  <div class="alert alert-success text-center d-none">
-    Report submitted successfully!
+<section class="report-hero text-white">
+  <div class="container">
+    <h1 class="fw-bold display-4">Report a Dog 📍</h1>
+    <p class="lead">Spotted a dog that needs help? Let us know and we'll coordinate care</p>
   </div>
-</div>
+</section>
 
-<!-- Form -->
-<div class="container mb-5">
-  <form id="reportForm" class="p-4 shadow rounded bg-light">
-
-    <div id="formMsg" class="alert d-none mb-3"></div>
-
-    <div class="mb-3">
-      <label class="form-label">Location</label>
-      <input type="text" id="location" class="form-control" placeholder="Enter location" required>
+<section class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-md-7">
+      <div class="form-card">
+        <h4 class="fw-bold mb-4 text-center">Dog Report Form</h4>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Location</label>
+          <input type="text" id="location" class="form-control" placeholder="e.g. Near Spar Supermarket, Kannur" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Number of Dogs</label>
+          <input type="number" id="numberOfDogs" class="form-control" min="1" placeholder="How many dogs did you see?" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Condition</label>
+          <select id="condition" class="form-select">
+            <option>Hungry</option>
+            <option>Injured</option>
+            <option>Healthy</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Upload Image (optional)</label>
+          <input type="file" class="form-control" accept="image/*">
+        </div>
+        <div class="mb-4">
+          <label class="form-label fw-semibold">Description</label>
+          <textarea id="description" class="form-control" rows="3" placeholder="Describe the dog's situation, appearance, or anything important..."></textarea>
+        </div>
+        <button class="btn btn-warning w-100 py-2" id="submitBtn" onclick="submitReport()">Submit Report</button>
+      </div>
     </div>
+  </div>
+</section>
 
-    <div class="mb-3">
-      <label class="form-label">Number of Dogs</label>
-      <input type="number" id="numberOfDogs" class="form-control" required>
-    </div>
-
-    <div class="mb-3">
-      <label class="form-label">Condition</label>
-      <select id="condition" class="form-select">
-        <option>Hungry</option>
-        <option>Injured</option>
-        <option>Healthy</option>
-      </select>
-    </div>
-
-    <div class="mb-3">
-      <label class="form-label">Upload Image</label>
-      <input type="file" class="form-control">
-    </div>
-
-    <div class="mb-3">
-      <label class="form-label">Description</label>
-      <textarea id="description" class="form-control" rows="3" placeholder="Describe the dog's condition"></textarea>
-    </div>
-
-    <button type="submit" class="btn btn-success w-100">Submit Report</button>
-
-  </form>
-
-  <script>
-    document.getElementById('reportForm').addEventListener('submit', async function(e) {
-      e.preventDefault();
-      const msg = document.getElementById('formMsg');
-      const btn = this.querySelector('button[type=submit]');
-      btn.disabled = true;
-      btn.textContent = 'Submitting...';
-
-      const data = {
-        location: document.getElementById('location').value,
-        numberOfDogs: document.getElementById('numberOfDogs').value,
-        condition: document.getElementById('condition').value,
-        description: document.getElementById('description').value
-      };
-
-      try {
-        const res = await fetch('/api/report', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(data)
-        });
-        const result = await res.json();
-        if (result.success) {
-          window.location.href = 'Rsuccess001.html';
-        } else {
-          msg.className = 'alert alert-danger';
-          msg.textContent = result.message;
-          msg.classList.remove('d-none');
-          btn.disabled = false;
-          btn.textContent = 'Submit Report';
-        }
-      } catch (err) {
-        msg.className = 'alert alert-danger';
-        msg.textContent = 'Something went wrong. Please try again.';
-        msg.classList.remove('d-none');
-        btn.disabled = false;
-        btn.textContent = 'Submit Report';
-      }
-    });
-  </script>
-</div>
-
-<!-- Footer -->
-<footer class="bg-dark text-white text-center p-3">
-  <p>© 2026 Street Dog Care</p>
+<footer class="text-center py-4">
+  <p>© 2026 PawCare — Street Dog Care & Feeding Web Application</p>
 </footer>
-
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+function showToast(msg, success) {
+  const t = document.createElement('div');
+  t.className = 'toast-msg';
+  t.style.background = success ? '#198754' : '#dc3545';
+  t.style.color = '#fff';
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 3500);
+}
+async function submitReport() {
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true; btn.textContent = 'Submitting...';
+  const data = {
+    location: document.getElementById('location').value,
+    numberOfDogs: document.getElementById('numberOfDogs').value,
+    condition: document.getElementById('condition').value,
+    description: document.getElementById('description').value
+  };
+  if (!data.location || !data.numberOfDogs) {
+    showToast('Please fill location and number of dogs.', false);
+    btn.disabled = false; btn.textContent = 'Submit Report'; return;
+  }
+  try {
+    const res = await fetch('/api/report', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data) });
+    const result = await res.json();
+    if (result.success) {
+      showToast('✅ Report submitted! We will coordinate help soon.', true);
+      document.querySelectorAll('input,textarea,select').forEach(el => el.value = '');
+    } else { showToast(result.message, false); }
+  } catch(e) { showToast('Something went wrong. Please try again.', false); }
+  btn.disabled = false; btn.textContent = 'Submit Report';
+}
+</script>
 </body>
 </html>

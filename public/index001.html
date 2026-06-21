@@ -1,38 +1,35 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PawCare — Street Dog Care</title>
 
-    <title>PawCare</title>
+  <link rel="icon" type="image/png" href="doggesh.jpg">
 
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" href="assets/images/paw.png">
-
-    <!-- Bootstrap 5 CSS -->
-    <link href="bootstrap-5.3.8-dist/bootstrap-5.3.8-dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- External CSS -->
-    <link rel="stylesheet" href="style001.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style001.css">
 </head>
-
 <body>
 
 <!-- Navbar -->
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
   <div class="container">
-    <a class="navbar-brand d-flex align-items-center" href="index001.html">
-      <img src="assets/images/doggie.webp" alt="Logo" width="40" height="40" class="me-2">
-      PawCare
+
+    <a class="navbar-brand d-flex align-items-center gap-2" href="index001.html">
+      <img src="doggesh.jpg"
+           alt="PawCare Logo"
+           width="45"
+           height="45"
+           class="rounded-circle">
+      <span class="fw-bold">PawCare</span>
     </a>
 
-    <!-- Toggle removed JS functionality -->
-    <button class="navbar-toggler">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
       <span class="navbar-toggler-icon"></span>
     </button>
 
-    <!-- Always visible menu -->
-    <div class="navbar-collapse show">
+    <div class="collapse navbar-collapse" id="navMenu">
       <ul class="navbar-nav ms-auto">
         <li class="nav-item"><a class="nav-link active" href="index001.html">Home</a></li>
         <li class="nav-item"><a class="nav-link" href="about001.html">About</a></li>
@@ -43,65 +40,229 @@
         <li class="nav-item"><a class="nav-link" href="contact001.html">Contact</a></li>
       </ul>
     </div>
+
   </div>
 </nav>
 
-<!-- Hero Section -->
-<section class="hero text-center text-white d-flex align-items-center">
+<!-- Hero -->
+<section class="hero text-white">
   <div class="container">
-    <h1>Help Feed Street Dogs!</h1>
-    <p>Join us in making sure no dog sleeps hungry.</p>
-    <a href="report001.html" class="btn btn-warning m-2">Report a Dog</a>
-    <a href="volunteer001.html" class="btn btn-success m-2">Become a Volunteer</a>
+    <h1>Help Feed Street Dogs! 🐾</h1>
+    <p class="mb-4">
+      Join us in making sure no dog sleeps hungry.<br>
+      Report, volunteer, and coordinate — all in one place.
+    </p>
+
+    <a href="report001.html" class="btn btn-warning btn-lg m-2">Report a Dog</a>
+    <a href="volunteer001.html" class="btn btn-success btn-lg m-2">Become a Volunteer</a>
+  </div>
+</section>
+
+<!-- Impact Counter -->
+<section class="impact-section py-5 text-center">
+  <div class="container">
+    <div class="row g-4">
+
+      <div class="col-md-4">
+        <div class="impact-number" id="vol-count">0</div>
+        <div class="impact-label">Volunteers Registered</div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="impact-number" id="rep-count">0</div>
+        <div class="impact-label">Dogs Reported</div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="impact-number" id="sch-count">0</div>
+        <div class="impact-label">Feeding Slots Created</div>
+      </div>
+
+    </div>
   </div>
 </section>
 
 <!-- Featured Dogs -->
 <section class="container my-5">
-  <h2 class="text-center mb-4">Dogs Needing Help</h2>
+  <h2 class="section-title text-center mb-2">Dogs Needing Help</h2>
+  <p class="section-subtitle text-center mb-5">
+    Recently reported street dogs in your area
+  </p>
 
-  <div class="row">
+  <div class="row g-4" id="featured-dogs">
+    <div class="col-12 text-center py-4 text-muted">
+      Loading dogs...
+    </div>
+  </div>
 
-    <div class="col-md-4">
-      <div class="card">
-        <img src="happydog.png" class="card-img-top">
-        <div class="card-body">
-          <h5 class="card-title">Location: Park Area</h5>
-          <p class="card-text">Status: Happy & Healthy</p>
-          <a href="volunteer001.html" class="btn btn-success">Be Part of This</a>
+  <div class="text-center mt-4">
+    <a href="dogs001.html" class="btn btn-outline-success btn-lg">
+      See All Dogs →
+    </a>
+  </div>
+</section>
+
+<!-- How It Works -->
+<section class="bg-light py-5">
+  <div class="container">
+
+    <h2 class="section-title text-center mb-2">
+      How PawCare Works
+    </h2>
+
+    <p class="section-subtitle text-center mb-5">
+      Three simple steps to help a street dog
+    </p>
+
+    <div class="row g-4 text-center">
+
+      <div class="col-md-4">
+        <div class="feature-card">
+          <div class="feature-icon">📍</div>
+          <h5 class="fw-bold">1. Report a Dog</h5>
+          <p class="text-muted">
+            Spot a hungry or injured dog? Report their location and condition in seconds.
+          </p>
         </div>
       </div>
-    </div>
 
-    <div class="col-md-4">
-      <div class="card">
-        <img src="supportedDog.jpeg" class="card-img-top">
-        <div class="card-body">
-          <h5 class="card-title">Location: Police Station Area</h5>
-          <p class="card-text">Status: Supported</p>
-          <a href="volunteer001.html" class="btn btn-info text-white">Join Help</a>
+      <div class="col-md-4">
+        <div class="feature-card">
+          <div class="feature-icon">🤝</div>
+          <h5 class="fw-bold">2. Volunteer</h5>
+          <p class="text-muted">
+            Register as a volunteer and get matched with dogs near your area.
+          </p>
         </div>
       </div>
-    </div>
 
-    <div class="col-md-4">
-      <div class="card">
-        <img src="healthy.webp" class="card-img-top">
-        <div class="card-body">
-          <h5 class="card-title">Location: Market</h5>
-          <p class="card-text">Status: Successfully Helped</p>
-          <a href="volunteer001.html" class="btn btn-success">Join Help</a>
+      <div class="col-md-4">
+        <div class="feature-card">
+          <div class="feature-icon">🍲</div>
+          <h5 class="fw-bold">3. Feed & Track</h5>
+          <p class="text-muted">
+            Create feeding slots, track your sessions, and mark them complete.
+          </p>
         </div>
       </div>
+
     </div>
-    
   </div>
 </section>
 
 <!-- Footer -->
-<footer class="bg-dark text-white text-center p-3">
-  <p>© 2026 Street Dog Care | Made for PWA Project</p>
+<footer class="text-center py-4">
+  <p>© 2026 PawCare — Street Dog Care & Feeding Web Application</p>
 </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  function animateCount(id, target) {
+    let count = 0;
+    const step = Math.ceil(target / 40);
+    const el = document.getElementById(id);
+
+    const timer = setInterval(() => {
+      count += step;
+
+      if (count >= target) {
+        count = target;
+        clearInterval(timer);
+      }
+
+      el.textContent = count;
+    }, 40);
+  }
+
+  async function loadStats() {
+    try {
+      const [vRes, rRes, sRes] = await Promise.all([
+        fetch('/api/volunteer'),
+        fetch('/api/report'),
+        fetch('/api/schedule')
+      ]);
+
+      const [v, r, s] = await Promise.all([
+        vRes.json(),
+        rRes.json(),
+        sRes.json()
+      ]);
+
+      animateCount('vol-count', v.data?.length || 0);
+      animateCount('rep-count', r.data?.length || 0);
+      animateCount('sch-count', s.data?.length || 0);
+
+    } catch (e) {}
+  }
+
+  async function loadFeatured() {
+    try {
+      const res = await fetch('/api/report');
+      const data = await res.json();
+
+      const grid = document.getElementById('featured-dogs');
+
+      if (!data.success || data.data.length === 0) {
+        grid.innerHTML =
+          '<div class="col-12 text-center text-muted">No reports yet. <a href="report001.html">Be the first to report!</a></div>';
+        return;
+      }
+
+      const dogs = data.data.slice(0, 3);
+
+      grid.innerHTML = dogs.map(r => {
+
+        const img =
+          r.condition === 'Injured'
+            ? 'injuredDog.jpg'
+            : r.condition === 'Healthy'
+            ? 'supportedDog.jpeg'
+            : 'hungryDog.jpg';
+
+        const badge =
+          r.condition === 'Injured'
+            ? 'bg-danger'
+            : r.condition === 'Healthy'
+            ? 'bg-success'
+            : 'bg-warning text-dark';
+
+        const btn =
+          r.condition === 'Injured'
+            ? 'btn-danger'
+            : 'btn-success';
+
+        return `
+          <div class="col-md-4">
+            <div class="card h-100">
+              <img src="${img}" class="card-img-top" alt="Dog">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <h5 class="card-title mb-0">📍 ${r.location}</h5>
+                  <span class="badge ${badge}">${r.condition}</span>
+                </div>
+
+                <p class="text-muted small">
+                  ${r.numberOfDogs} dog${r.numberOfDogs > 1 ? 's' : ''} spotted
+                </p>
+
+                ${r.description ? `<p class="small text-muted">${r.description}</p>` : ''}
+
+                <a href="volunteer001.html" class="btn ${btn} w-100 mt-2">
+                  Help Now
+                </a>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+    } catch (e) {}
+  }
+
+  loadStats();
+  loadFeatured();
+</script>
 
 </body>
 </html>

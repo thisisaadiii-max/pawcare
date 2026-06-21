@@ -1,88 +1,143 @@
-/* Hero Section */
+/* ── PawCare Global Styles ── */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  color: #1a1a2e;
+}
+
+/* ── Navbar ── */
+.navbar { box-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+.navbar-brand { font-weight: 800; font-size: 1.4rem; letter-spacing: 0.5px; }
+.nav-link { font-weight: 600; transition: color 0.2s; }
+.nav-link:hover { color: #ffc107 !important; }
+.nav-link.active { color: #ffc107 !important; }
+
+/* ── Hero ── */
 .hero {
-    height: 90vh;
-    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
-                url('doggos.jpg') no-repeat center center/cover;
+  min-height: 90vh;
+  background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.65)),
+              url('doggos.jpg') no-repeat center center/cover;
+  display: flex; align-items: center; justify-content: center; text-align: center;
 }
+.hero h1 { font-size: 3rem; font-weight: 800; text-shadow: 2px 2px 8px rgba(0,0,0,0.5); }
+.hero p  { font-size: 1.25rem; }
 
-/* Navbar brand */
-.navbar-brand {
-    font-weight: bold;
-}
-
-/* Cards hover effect */
-.card:hover {
-    transform: scale(1.05);
-    transition: 0.3s;
-}
-
-/* About Hero Section */
+/* ── About Hero ── */
 .about-hero {
-    height: 70vh;
-    background: linear-gradient(#00000099, #00000099),
-                url('777charlie.jpg') no-repeat center center/cover;
+  min-height: 60vh;
+  background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+              url('777charlie.jpg') no-repeat center center/cover;
+  display: flex; align-items: center; justify-content: center; text-align: center;
 }
 
-.card:hover {
-    transform: scale(1.05);
-    transition: 0.3s;
-}
-
+/* ── Contact Hero ── */
 .contact-hero {
-    height: 70vh;
-    background: linear-gradient(#00000099, #00000099),
-                url('777charlie.jpg') no-repeat center center/cover;
+  min-height: 50vh;
+  background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+              url('777charlie.jpg') no-repeat center center/cover;
+  display: flex; align-items: center; justify-content: center; text-align: center;
 }
 
-.contact-hero + .container {
-    margin-top: 40px;
-}
-
-/* Report Success Hero */
-.report-hero {
-    height: 100vh;
-    background: linear-gradient(#00000099, #00000099),
-                url('reportdog.webp') no-repeat center center/cover;
-}
-
-.report-hero h1 {
-    font-weight: bold;
-}
-
-.report-hero p {
-    font-size: 18px;
-}
-
-/* Volunteer Success Hero */
+/* ── Success Pages ── */
 .volunteer-hero {
-    height: 100vh;
-    background: linear-gradient(#00000099, #00000099),
-                url('volunteerdog.jpg') no-repeat center center/cover;
+  min-height: 100vh;
+  background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+              url('volunteerdog.jpg') no-repeat center center/cover;
+  display: flex; align-items: center; justify-content: center; text-align: center;
 }
-
-.volunteer-hero h1 {
-    font-weight: bold;
+.report-hero {
+  min-height: 100vh;
+  background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+              url('reportdog.webp') no-repeat center center/cover;
+  display: flex; align-items: center; justify-content: center; text-align: center;
 }
-
-.volunteer-hero p {
-    font-size: 18px;
-}
-
-/* Contact Success Hero */
 .contact-hero-bg {
-    height: 100vh;
-    background: linear-gradient(#00000099, #00000099),
-                url('contactdog.png') no-repeat center center/cover;
+  min-height: 100vh;
+  background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+              url('contactdog.png') no-repeat center center/cover;
+  display: flex; align-items: center; justify-content: center; text-align: center;
 }
 
-.contact-hero h1 {
-    font-weight: bold;
+/* ── Cards ── */
+.card {
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  transition: transform 0.25s, box-shadow 0.25s;
+  overflow: hidden;
+}
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+}
+.card-img-top { height: 220px; object-fit: cover; }
+
+/* ── Feature Cards ── */
+.feature-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 2rem 1.5rem;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+  transition: transform 0.25s;
+}
+.feature-card:hover { transform: translateY(-4px); }
+.feature-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+
+/* ── Impact Counter ── */
+.impact-section { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); }
+.impact-number { font-size: 3rem; font-weight: 800; color: #ffc107; }
+.impact-label  { font-size: 1rem; color: #ccc; font-weight: 600; }
+
+/* ── Forms ── */
+.form-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+}
+.form-control, .form-select {
+  border-radius: 10px;
+  border: 1.5px solid #dee2e6;
+  padding: 0.65rem 1rem;
+  font-family: 'Nunito', sans-serif;
+}
+.form-control:focus, .form-select:focus {
+  border-color: #198754;
+  box-shadow: 0 0 0 0.2rem rgba(25,135,84,0.15);
 }
 
-.contact-hero p {
-    font-size: 18px;
-}
+/* ── Buttons ── */
+.btn { border-radius: 10px; font-weight: 700; padding: 0.6rem 1.5rem; }
+.btn-success { background: #198754; border-color: #198754; }
+.btn-warning { color: #1a1a2e; font-weight: 800; }
 
-.navbar-brand img {
-    border-radius: 50%; /* makes logo round */
+/* ── Section titles ── */
+.section-title { font-weight: 800; font-size: 2rem; color: #1a1a2e; }
+.section-subtitle { color: #6c757d; font-size: 1.05rem; }
+
+/* ── Table ── */
+.table { border-radius: 12px; overflow: hidden; }
+.table thead th { font-weight: 700; font-size: 0.9rem; letter-spacing: 0.5px; }
+
+/* ── Footer ── */
+footer { background: #1a1a2e !important; }
+footer p { margin: 0; font-size: 0.9rem; color: #adb5bd; }
+
+/* ── Navbar brand img ── */
+.navbar-brand img { border-radius: 50%; }
+
+/* ── Toast notification ── */
+.toast-msg {
+  position: fixed; top: 20px; right: 20px; z-index: 9999;
+  padding: 14px 22px; border-radius: 12px; font-weight: 700;
+  font-family: 'Nunito', sans-serif; font-size: 15px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  animation: slideIn 0.3s ease;
+}
+@keyframes slideIn {
+  from { transform: translateX(120%); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
 }

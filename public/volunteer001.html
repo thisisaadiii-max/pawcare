@@ -3,28 +3,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Volunteer — PawCare</title>
 
-  <title>Volunteer Registration</title>
+  <link rel="icon" type="image/jpeg" href="doggesh.jpg">
 
-  <!-- Bootstrap 5 CSS -->
-  <link href="bootstrap-5.3.8-dist/bootstrap-5.3.8-dist/css/bootstrap.min.css" rel="stylesheet">
-
-  <!-- External CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="style001.css">
 </head>
-
 <body>
-
-<!-- 🔷 Navbar -->
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
   <div class="container">
-    <a class="navbar-brand" href="index001.html">Street Dog Care</a>
 
-    <button class="navbar-toggler">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="index001.html">
+      <img src="doggesh.jpg"
+           alt="PawCare Logo"
+           width="45"
+           height="45"
+           class="rounded-circle">
+      <span class="fw-bold fs-4">PawCare</span>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
       <span class="navbar-toggler-icon"></span>
     </button>
 
-    <div class="navbar-collapse show">
+    <div class="collapse navbar-collapse" id="navMenu">
       <ul class="navbar-nav ms-auto">
         <li class="nav-item"><a class="nav-link" href="index001.html">Home</a></li>
         <li class="nav-item"><a class="nav-link" href="about001.html">About</a></li>
@@ -35,108 +38,100 @@
         <li class="nav-item"><a class="nav-link" href="contact001.html">Contact</a></li>
       </ul>
     </div>
+
   </div>
 </nav>
 
-<!-- Page Title -->
-<div class="container text-center my-5">
-  <h2>Become a Volunteer</h2>
-  <p>Join us in helping street dogs in your area</p>
-</div>
+<section class="volunteer-hero text-white">
+  <div class="container">
+    <h1 class="fw-bold display-4">Become a Volunteer 🤝</h1>
+    <p class="lead">Register to help feed and care for street dogs in your area</p>
+  </div>
+</section>
 
-<!-- Form -->
-<div class="container mb-5">
-  <form id="volunteerForm" class="p-4 shadow rounded bg-light">
-
-    <div id="formMsg" class="alert d-none mb-3"></div>
-
-    <div class="mb-3">
-      <label class="form-label">Full Name</label>
-      <input type="text" id="name" class="form-control" placeholder="Enter your name" required>
+<section class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-md-7">
+      <div class="form-card">
+        <h4 class="fw-bold mb-4 text-center">Volunteer Registration</h4>
+        <div id="formMsg" class="alert d-none mb-3"></div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Full Name</label>
+          <input type="text" id="name" class="form-control" placeholder="Enter your full name" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Email Address</label>
+          <input type="email" id="email" class="form-control" placeholder="Enter your email" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Phone Number</label>
+          <input type="tel" id="phone" class="form-control" placeholder="Enter your phone number" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Your Area / Location</label>
+          <input type="text" id="location" class="form-control" placeholder="e.g. Kannur, Kozhikode" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Availability</label>
+          <select id="availability" class="form-select">
+            <option>Morning</option>
+            <option>Afternoon</option>
+            <option>Evening</option>
+            <option selected>Flexible</option>
+          </select>
+        </div>
+        <div class="mb-4">
+          <label class="form-label fw-semibold">Why do you want to volunteer?</label>
+          <textarea id="reason" class="form-control" rows="3" placeholder="Tell us your reason..."></textarea>
+        </div>
+        <button class="btn btn-success w-100 py-2" id="submitBtn" onclick="submitForm()">Register as Volunteer</button>
+      </div>
     </div>
+  </div>
+</section>
 
-    <div class="mb-3">
-      <label class="form-label">Email Address</label>
-      <input type="email" id="email" class="form-control" placeholder="Enter your email" required>
-    </div>
-
-    <div class="mb-3">
-      <label class="form-label">Phone Number</label>
-      <input type="tel" id="phone" class="form-control" placeholder="Enter your phone number" required>
-    </div>
-
-    <div class="mb-3">
-      <label class="form-label">Location</label>
-      <input type="text" id="location" class="form-control" placeholder="Enter your area" required>
-    </div>
-
-    <div class="mb-3">
-      <label class="form-label">Availability</label>
-      <select id="availability" class="form-select">
-        <option>Morning</option>
-        <option>Afternoon</option>
-        <option>Evening</option>
-        <option>Flexible</option>
-      </select>
-    </div>
-
-    <div class="mb-3">
-      <label class="form-label">Why do you want to volunteer?</label>
-      <textarea id="reason" class="form-control" rows="3" placeholder="Write your reason"></textarea>
-    </div>
-
-    <button type="submit" class="btn btn-success w-100">Register as Volunteer</button>
-
-  </form>
-
-  <script>
-    document.getElementById('volunteerForm').addEventListener('submit', async function(e) {
-      e.preventDefault();
-      const msg = document.getElementById('formMsg');
-      const btn = this.querySelector('button[type=submit]');
-      btn.disabled = true;
-      btn.textContent = 'Submitting...';
-
-      const data = {
-        name: document.getElementById('name').value,
-        email: document.getElementById('email').value,
-        phone: document.getElementById('phone').value,
-        location: document.getElementById('location').value,
-        availability: document.getElementById('availability').value,
-        reason: document.getElementById('reason').value
-      };
-
-      try {
-        const res = await fetch('/api/volunteer', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(data)
-        });
-        const result = await res.json();
-        if (result.success) {
-          window.location.href = 'Vsuccess001.html';
-        } else {
-          msg.className = 'alert alert-danger';
-          msg.textContent = result.message;
-          msg.classList.remove('d-none');
-          btn.disabled = false;
-          btn.textContent = 'Register as Volunteer';
-        }
-      } catch (err) {
-        msg.className = 'alert alert-danger';
-        msg.textContent = 'Something went wrong. Please try again.';
-        msg.classList.remove('d-none');
-        btn.disabled = false;
-        btn.textContent = 'Register as Volunteer';
-      }
-    });
-  </script>
-</div>
-
-<!-- Footer -->
-<footer class="bg-dark text-white text-center p-3">
-  <p>© 2026 Street Dog Care</p>
+<footer class="text-center py-4">
+  <p>© 2026 PawCare — Street Dog Care & Feeding Web Application</p>
 </footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+function showToast(msg, success) {
+  const t = document.createElement('div');
+  t.className = 'toast-msg';
+  t.style.background = success ? '#198754' : '#dc3545';
+  t.style.color = '#fff';
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 3500);
+}
 
+async function submitForm() {
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true; btn.textContent = 'Registering...';
+  const data = {
+    name: document.getElementById('name').value,
+    email: document.getElementById('email').value,
+    phone: document.getElementById('phone').value,
+    location: document.getElementById('location').value,
+    availability: document.getElementById('availability').value,
+    reason: document.getElementById('reason').value
+  };
+  if (!data.name || !data.email || !data.phone || !data.location) {
+    showToast('Please fill all required fields.', false);
+    btn.disabled = false; btn.textContent = 'Register as Volunteer'; return;
+  }
+  try {
+    const res = await fetch('/api/volunteer', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data) });
+    const result = await res.json();
+    if (result.success) {
+      showToast('✅ Registered successfully! Thank you for volunteering!', true);
+      document.querySelectorAll('input,textarea,select').forEach(el => el.value = '');
+    } else {
+      showToast(result.message, false);
+    }
+  } catch(e) { showToast('Something went wrong. Please try again.', false); }
+  btn.disabled = false; btn.textContent = 'Register as Volunteer';
+}
+</script>
 </body>
 </html>

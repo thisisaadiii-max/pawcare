@@ -34,14 +34,38 @@ router.get('/', async (req, res) => {
 // PUT /api/schedule/:id — update status (Completed / Missed)
 router.put('/:id', async (req, res) => {
   try {
-    const { status } = req.body;
-    const slot = await Schedule.findByIdAndUpdate(
-      req.params.id,
-      { status },
-      { new: true }
-    );
+    const { status, confirmName } = req.body;
+
+    console.log("=== PUT REQUEST RECEIVED ===");
+    console.log(req.body);
+    const slot = await Schedule.findById(req.params.id);
+    console.log("Volunteer in DB:", slot.volunteerName);
+console.log("Name entered:", confirmName);
+
+
+
+    if (!slot) {
+      return res.status(404).json({ success: false, message: 'Feeding slot not found.' });
+    }
+
+    // Name verification — only the volunteer who created the slot can update it
+    const normalize = (s) => (s || '').trim().toLowerCase();
+
+    console.log("Comparison:", normalize(confirmName), normalize(slot.volunteerName));
+
+    if (normalize(confirmName) !== normalize(slot.volunteerName)) {
+      return res.status(403).json({
+        success: false,
+        message: `Name does not match. Only ${slot.volunteerName} can update this slot.`
+      });
+    }
+
+    slot.status = status;
+    await slot.save();
+
     res.json({ success: true, data: slot });
   } catch (err) {
+    console.error(err);
     res.status(500).json({ success: false, message: 'Server error.' });
   }
 });
